@@ -11,8 +11,12 @@ Eksemplene lager bare sertifikater, men hvis man også ønsker privatnøkkel og 
 ```shell
 PVK2PFX -pvk private.pvk -spc yourcertfile.cer -pfx yourpfxfile.pfx
 ```
-
 ## Sertifikat som ikke er aktivert
 ```shell
 makecert -n "SERIALNUMBER=988015814, CN=Digipost Testintegrasjon for Digital Post Uaktivert Selvsignert Sertifikat, O=BRING AS, C=NO" yourcertfile.cer -b 01/01/2100 -e 01/01/2300 -r
+```
+
+## Sertifikat som er utgått
+```shell
+makecert -n "SERIALNUMBER=988015814, CN=Digipost Testintegrasjon for Digital Post Utgått Selvsignert Sertifikat, O=BRING AS, C=NO" yourcertfile.cer -b 01/01/2014 -e 01/01/2016 -r
 ```
