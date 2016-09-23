@@ -8,7 +8,7 @@ Har for det meste gjort som beskrevet [her](https://msdn.microsoft.com/en-us/lib
 
 # Eksempler
 
-# Sertifikat som ikke er aktivert
+## Sertifikat som ikke er aktivert
 ```shell
 makecert -sv private.pvk -n "SERIALNUMBER=988015814, CN=Digipost Testintegrasjon for Digital Post Uaktivert Selvsignert Sertifikat, O=BRING AS, C=NO" yourcertfile.cer -b 01/01/2100 -e 01/01/2300 -r
 PVK2PFX -pvk private.pvk -spc yourcertfile.cer -pfx yourpfxfile.pfx
