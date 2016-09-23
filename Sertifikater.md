@@ -13,7 +13,6 @@ PVK2PFX -pvk private.pvk -spc yourcertfile.cer -pfx yourpfxfile.pfx
 ```
 
 ## Sertifikat som ikke er aktivert
-Scriptet lager også en _.pfx_-container.
 ```shell
 makecert -n "SERIALNUMBER=988015814, CN=Digipost Testintegrasjon for Digital Post Uaktivert Selvsignert Sertifikat, O=BRING AS, C=NO" yourcertfile.cer -b 01/01/2100 -e 01/01/2300 -r
 ```
