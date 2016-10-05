@@ -1,1 +1,1 @@
-Welcome to the sikker-digital-post-net-klient wiki!
+Velkommen til Wiki for `sikker-digital-post-klient-dotnet`. Her finner du masse knyttet til oppsett av prosjekt og småinfo som lett går i glemmeboken. Mesteparten her er i første omgang tenkt brukt av utviklere og har liten nytteverdi for personer som integrerer med Meldingsformidler.
