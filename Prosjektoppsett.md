@@ -33,3 +33,21 @@ Guiden finnes på [blogs.msdn.com](http://blogs.msdn.com/b/jjameson/archive/2009
  * Sett korrekt sti
  * Reload project
  
+##Eksponere internals mellom prosjekter
+
+Dette er veldig kjekt om man har en _Solution_ med flere _Project_ og man ønsker at f.eks. `Domene`-prosjektet skal eksponere sine internals til `Test`-prosjektet. Dette er ønskelig om man vil teste ting som ikke skal eksponeres ut til bruker av biblioteket. Hvis dette skal fungere så må `AssemblyInfo.cs` til `Domene` ha en referanse til _Public Key_ til `Test`:
+
+1. Finn publickey til `Test` med å gjøre følgende
+
+```
+sn -Tp path\to\test\Test.dll
+```
+
+2. Legg følgende i `Domene` sin AssemblyInfo. 
+```
+[assembly: InternalsVisibleTo("SomeProject.Test,PublicKey=0024000004800...)]
+```
+
+Slik! Dette skal fungere med en gang uten noe fiksfakseri. Umiddelbart så vil du kunne bruke alle internals til `Domene` i `Test`.
+
+Kilde: [StackOverflow - how to declare a friend assembly](http://stackoverflow.com/questions/1123683/how-to-declare-a-friend-assembly)
