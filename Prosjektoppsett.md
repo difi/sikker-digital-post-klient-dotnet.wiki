@@ -51,3 +51,21 @@ sn -Tp path\to\test\Test.dll
 Slik! Dette skal fungere med en gang uten noe fiksfakseri. Umiddelbart så vil du kunne bruke alle internals til `Domene` i `Test`.
 
 Kilde: [StackOverflow - how to declare a friend assembly](http://stackoverflow.com/questions/1123683/how-to-declare-a-friend-assembly)
+
+##Bruke `AssemblyVersion` som versjonsnummer i TeamCity
+TeamCity brukes for bygging og deploy av pakkene vi lager. For at Nuget-pakken skal få rett versjonsnummer, så er det best at det blir hentet fra prosjektfila (_.csproj_) på ett av prosjektene: 
+1. Legg til ` <TeamCityBuild>false</TeamCityBuild>` i _Property Group_, _Configuration_, som vist her 
+ * ```<PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>DigipostApiClientShared
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <TeamCityBuild>false</TeamCityBuild>```
+2. Legg til ``` <PropertyGroup Condition=" '$(TEAMCITY_BUILD_PROPERTIES_FILE)' != ''">
+    <TeamCityBuild>true</TeamCityBuild>
+  </PropertyGroup>``` etter foregående Property Group 
+3. Legg til følgende før slutt-tag for prosjekt. ```<Target Name="TeamCity" AfterTargets="Build" Condition=" '$(TeamCityBuild)'=='true'">
+    <GetAssemblyIdentity AssemblyFiles="bin\$(ConfigurationName)\$(TargetFileName)">
+      <Output TaskParameter="Assemblies" ItemName="AssemblyIdentity" />
+    </GetAssemblyIdentity>
+    <Message Text="##teamcity[buildNumber '%(AssemblyIdentity.Version)']" />
+  </Target>```
+Kilde: [Johanleino.wordpress.com - using assembly version as TeamCity build number](https://johanleino.wordpress.com/2012/09/22/using-assembly-version-as-teamcity-build-number-throughout-build-chain/)
