@@ -13,3 +13,5 @@ For å redirecte avhengigheter så kan vi gjøre magi slik som dette:
 ```
 
 Her sier vi at `ApiClientShared` versjon 1.0.5968.19413 skal redirectes til versjon 1.1.0.24133.  
+
+Fun fact: Bruk [denne](https://github.com/difi/sikker-digital-post-klient-dotnet/wiki/Hent-Assembly-Info) for å hente assembly info.
